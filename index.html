@@ -200,13 +200,6 @@ h2, h3, h4, .trait-v, .fact dt, .month-title { color:var(--text); }
 }
 .chip-k { font-size:12px; line-height:1.35; color:var(--text); }
 .chip-v { font-size:14px; line-height:1.35; font-weight:600; letter-spacing:-0.01em; color:var(--ink); }
-.chip-date {
-  width:44px; height:48px; border-radius:12px; flex-shrink:0;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
-  background:var(--green-deep); color:var(--paper);
-}
-.chip-date small { font-size:11px; opacity:0.75; margin-bottom:4px; }
-.chip-date b { font-size:19px; font-weight:700; letter-spacing:-0.03em; }
 .chip-icon { width:40px; height:40px; border-radius:50%; flex-shrink:0; display:grid; place-items:center; background:var(--sage); color:var(--green-dark); }
 .chip-icon.is-green { background:var(--green); color:var(--ink); }
 .chip-bar { display:flex; gap:4px; margin-top:7px; }
@@ -353,26 +346,15 @@ h2, h3, h4, .trait-v, .fact dt, .month-title { color:var(--text); }
 .month-name { font-size:21px; font-weight:600; letter-spacing:-0.03em; text-transform:capitalize; }
 .month-name span { margin-left:6px; font-size:15px; font-weight:400; color:var(--text); }
 .month-tag { font-size:12px; font-weight:600; color:var(--terracotta-ink); font-variant-numeric:tabular-nums; }
-.cal { position:relative; display:grid; grid-template-columns:repeat(7, 1fr); text-align:center; font-variant-numeric:tabular-nums; }
-/* faixa que marca a coluna das quartas-feiras */
-.cal::before {
-  content:''; position:absolute; top:0; bottom:0; left:calc(100% / 7 * 3); width:calc(100% / 7);
-  border-radius:12px; background:var(--sage);
+.soon {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center;
+  min-height:168px; padding:22px 16px; border-radius:20px; background:var(--sage); border:1.5px dashed rgba(17,44,93,0.22);
 }
-.cal > span { position:relative; z-index:1; display:grid; place-items:center; }
-.cal-h { height:30px; font-size:11px; font-weight:500; color:var(--ink-soft); }
-.cal-h.is-wed { color:var(--green-dark); font-weight:700; }
-.cal-d { height:32px; font-size:13px; color:var(--ink-soft); }
-.cal-d.is-wed { color:var(--ink); font-weight:500; }
-.cal-d.is-event b {
-  width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
-  background:var(--green); color:var(--ink); font-weight:700;
-  box-shadow:0 0 0 4px rgba(0,196,104,0.18), 0 8px 16px -8px rgba(6,126,71,0.8);
-}
+.soon svg { color:var(--green-dark); margin-bottom:4px; }
+.soon b { font-size:28px; font-weight:600; letter-spacing:-0.04em; line-height:1.1; color:var(--text); }
+.soon span { font-size:13.5px; color:var(--text); }
 .month-event { margin-top:20px; padding-top:18px; border-top:1px solid var(--line); }
 .month-title { font-size:19px; font-weight:600; letter-spacing:-0.025em; line-height:1.2; text-wrap:balance; }
-.month-event p.month-date { margin-top:5px; font-size:13.5px; color:var(--text); }
-.tbd-tag { display:inline-block; padding:3px 10px; border-radius:999px; border:1.5px dashed rgba(26,46,34,0.28); font-size:12px; font-weight:600; color:var(--ink-soft); }
 .agenda-note { margin-top:28px; font-size:14px; color:var(--text); }
 
 /* ---------- Confirmar participação (CTA principal) ---------- */
@@ -518,7 +500,6 @@ h2, h3, h4, .trait-v, .fact dt, .month-title { color:var(--text); }
   .hero-logo { margin-bottom:22px; }
   .hero-title { font-size:clamp(27px, 7.4vw, 34px); }
   .chip { padding:9px 14px 9px 9px; gap:10px; }
-  .chip-date { width:38px; height:42px; }
   .chip-icon { width:34px; height:34px; }
   .chip-v { font-size:13px; }
   .origin, .semear, .cases, .program, .agenda, .join { padding:96px 0; }
@@ -595,8 +576,8 @@ h2, h3, h4, .trait-v, .fact dt, .month-title { color:var(--text); }
         </div>
 
         <div class="chip chip-event" data-in style="--d:700" aria-hidden="true">
-          <div class="chip-date"><small>fev</small><b>3</b></div>
-          <div><div class="chip-k">Workshop presencial</div><div class="chip-v">Gerenciamento de tempo</div></div>
+          <div class="chip-icon is-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <div><div class="chip-k">Workshops presenciais</div><div class="chip-v">Datas em breve</div></div>
         </div>
         <div class="chip chip-seeds" data-in style="--d:860" aria-hidden="true">
           <div class="chip-icon">
@@ -800,19 +781,15 @@ h2, h3, h4, .trait-v, .fact dt, .month-title { color:var(--text); }
       <div class="split-head">
         <div>
           <p class="eyebrow">Workshops presenciais</p>
-          <h2 class="h2" id="agenda-titulo">Sempre na primeira quarta-feira do mês</h2>
+          <h2 class="h2" id="agenda-titulo">Quatro encontros, uma data surpresa por mês</h2>
         </div>
         <div class="agenda-side">
-          <p class="body">Uma vez por mês, um workshop presencial com temas focados no seu desenvolvimento profissional. Reserve essas datas.</p>
-          <button class="btn btn-ghost" type="button" data-ics>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            <span class="roll"><span data-text="Salvar as datas na agenda">Salvar as datas na agenda</span></span>
-          </button>
+          <p class="body">Uma vez por mês, um workshop presencial com temas focados no seu desenvolvimento profissional. Os dias serão revelados em breve.</p>
         </div>
       </div>
 
       <div class="months" id="months"><!-- preenchido pelo script --></div>
-      <p class="agenda-note">Horário e local serão enviados por e-mail a quem confirmar a participação.</p>
+      <p class="agenda-note">Data, horário e local serão enviados por e-mail a quem confirmar a participação.</p>
     </div>
   </section>
 
@@ -873,7 +850,7 @@ h2, h3, h4, .trait-v, .fact dt, .month-title { color:var(--text); }
 
           <label class="check" id="check">
             <input type="checkbox" name="confirmacao" required aria-describedby="e-confirmacao">
-            <span class="check-text">Confirmo minha participação no PlantForce, de fevereiro a maio de 2027, incluindo os workshops presenciais na primeira quarta-feira de cada mês.</span>
+            <span class="check-text">Confirmo minha participação no PlantForce, de fevereiro a maio de 2027, incluindo os workshops presenciais, um por mês.</span>
             <span class="check-error" id="e-confirmacao">Marque a confirmação para continuar.</span>
           </label>
 
@@ -886,10 +863,6 @@ h2, h3, h4, .trait-v, .fact dt, .month-title { color:var(--text); }
           <img src="assets/broto-celebrando.png" alt="Broto celebrando" width="1271" height="1080">
           <h3 id="success-title">Participação confirmada!</h3>
           <p id="success-text"></p>
-          <button class="btn btn-ghost" type="button" data-ics>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            <span class="roll"><span data-text="Salvar as datas na agenda">Salvar as datas na agenda</span></span>
-          </button>
         </div>
       </div>
     </div>
@@ -929,7 +902,7 @@ const SUPABASE_TABLE = 'mentorados';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Workshops: sempre na primeira quarta-feira do mês ---------- */
+/* ---------- Workshops: as datas ainda são surpresa (só mês e tema aparecem) ---------- */
 const WORKSHOPS = [
   { year:2027, month:1, title:'Gerenciamento de tempo' },
   { year:2027, month:2, title:'Criação de slides' },
@@ -937,84 +910,27 @@ const WORKSHOPS = [
   { year:2027, month:4, title:'Criação de agentes com Agentforce' },
 ];
 const MONTH_NAMES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const WEEKDAYS = ['D','S','T','Q','Q','S','S'];
-const WED = 3;
 
-function firstWednesday(year, month) {
-  const first = new Date(year, month, 1);
-  return 1 + ((WED - first.getDay() + 7) % 7);
-}
-
-function renderCalendars() {
+function renderMonths() {
   const host = document.getElementById('months');
   WORKSHOPS.forEach((w, i) => {
-    const day = firstWednesday(w.year, w.month);
-    const first = new Date(w.year, w.month, 1).getDay();
-    const days = new Date(w.year, w.month + 1, 0).getDate();
-    const name = MONTH_NAMES[w.month];
-
-    let cells = WEEKDAYS.map((d, idx) => `<span class="cal-h${idx === WED ? ' is-wed' : ''}">${d}</span>`).join('');
-    for (let c = 0; c < 42; c++) {
-      const d = c - first + 1;
-      const col = c % 7;
-      if (d < 1 || d > days) { cells += '<span class="cal-d"></span>'; continue; }
-      const cls = ['cal-d'];
-      if (col === WED) cls.push('is-wed');
-      if (d === day) cls.push('is-event');
-      cells += `<span class="${cls.join(' ')}">${d === day ? `<b>${d}</b>` : d}</span>`;
-    }
-
     const card = document.createElement('article');
-    card.className = 'month' + (w.title ? '' : ' is-tbd');
+    card.className = 'month';
     card.innerHTML = `
       <div class="month-top">
-        <h3 class="month-name">${name}<span>${w.year}</span></h3>
+        <h3 class="month-name">${MONTH_NAMES[w.month]}<span>${w.year}</span></h3>
         <span class="month-tag">Workshop ${String(i + 1).padStart(2, '0')}</span>
       </div>
-      <div class="cal" aria-hidden="true">${cells}</div>
-      <div class="month-event">
-        ${w.title ? `<p class="month-title">${w.title}</p>` : '<span class="tbd-tag">Tema a definir</span>'}
-        <p class="month-date">Quarta-feira, ${day} de ${name}</p>
-      </div>`;
+      <div class="soon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <b>Em breve</b>
+        <span>a data será revelada</span>
+      </div>
+      <div class="month-event"><p class="month-title">${w.title}</p></div>`;
     host.appendChild(card);
   });
 }
-renderCalendars();
-
-/* ---------- Arquivo .ics com as quatro datas ---------- */
-function icsEscape(s) { return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
-function ymd(d) { return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; }
-
-function downloadIcs() {
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const lines = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PlantForce//Workshops 2027//PT-BR',
-    'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:PlantForce – Workshops 2027',
-  ];
-  WORKSHOPS.forEach(w => {
-    const start = new Date(w.year, w.month, firstWednesday(w.year, w.month));
-    const end = new Date(start); end.setDate(end.getDate() + 1);
-    lines.push(
-      'BEGIN:VEVENT',
-      `UID:plantforce-workshop-${ymd(start)}@plantforce`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${ymd(start)}`,
-      `DTEND;VALUE=DATE:${ymd(end)}`,
-      `SUMMARY:${icsEscape(`PlantForce – Workshop: ${w.title || 'tema a definir'}`)}`,
-      `DESCRIPTION:${icsEscape('Workshop presencial do programa de mentoria PlantForce (Salesforce × Instituto Semear). Horário e local serão enviados por e-mail a quem confirmar a participação.')}`,
-      'TRANSP:TRANSPARENT',
-      'END:VEVENT'
-    );
-  });
-  lines.push('END:VCALENDAR');
-  const blob = new Blob([lines.join('\r\n')], { type:'text/calendar;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'plantforce-workshops-2027.ics';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-document.querySelectorAll('[data-ics]').forEach(b => b.addEventListener('click', downloadIcs));
+renderMonths();
 
 /* ---------- Navegação e CTA fixo no celular ---------- */
 const nav = document.getElementById('nav');
